@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import "./styles.css";
 
-const content = [
+const reactContent = [
   [
     "React is extremely popular",
     "It makes building complex, interactive UIs a breeze",
@@ -27,17 +27,65 @@ const content = [
   ]
 ];
 
+const javascriptContent = [
+  [
+    "JavaScript is the most popular programming language",
+    "It runs in browsers and on servers (Node.js)",
+    "It's versatile and powerful",
+    "It has a massive ecosystem and community"
+  ],
+  [
+    "Variables & Data Types",
+    "Functions & Scope",
+    "DOM Manipulation",
+    "Async/Await & Promises"
+  ],
+  [
+    "MDN Web Docs (developer.mozilla.org)",
+    "Node.js (Server-side JavaScript)",
+    "Express.js (Web framework for Node.js)"
+  ],
+  [
+    "JavaScript is a multi-paradigm language",
+    "Supports imperative, declarative, and functional programming",
+    "You have full control over how you write your code",
+    "JavaScript is the foundation of modern web development"
+  ]
+];
+
 export default function App() {
   const [activeContentIndex, setActiveContentIndex] = useState(0);
+  const [isJavaScriptTheme, setIsJavaScriptTheme] = useState(false);
+
+  const content = isJavaScriptTheme ? javascriptContent : reactContent;
+  const themeClass = isJavaScriptTheme ? "javascript-theme" : "react-theme";
+  const logo = isJavaScriptTheme ? "javascript-logo.svg" : "react-logo-xs.png";
+  const title = isJavaScriptTheme ? "JavaScript" : "React.js";
+  const subtitle = isJavaScriptTheme 
+    ? "i.e., using JavaScript for web development" 
+    : "i.e., using the React library for rendering the UI";
+
+  useEffect(() => {
+    document.body.className = themeClass;
+    return () => {
+      document.body.className = "";
+    };
+  }, [themeClass]);
 
   return (
-    <div>
+    <div className={themeClass}>
       <header>
-        <img src="react-logo-xs.png" alt="React logo" />
+        <img src={logo} alt={`${title} logo`} />
         <div>
-          <h1>React.js</h1>
-          <p>i.e., using the React library for rendering the UI</p>
+          <h1>{title}</h1>
+          <p>{subtitle}</p>
         </div>
+        <button 
+          className="theme-toggle"
+          onClick={() => setIsJavaScriptTheme(!isJavaScriptTheme)}
+        >
+          {isJavaScriptTheme ? "Switch to React" : "Switch to JavaScript"}
+        </button>
       </header>
 
       <div id="tabs">
@@ -46,7 +94,7 @@ export default function App() {
             className={activeContentIndex === 0 ? "active" : ""}
             onClick={() => setActiveContentIndex(0)}
           >
-            Why React?
+            {isJavaScriptTheme ? "Why JavaScript?" : "Why React?"}
           </button>
           <button
             className={activeContentIndex === 1 ? "active" : ""}
@@ -64,7 +112,7 @@ export default function App() {
             className={activeContentIndex === 3 ? "active" : ""}
             onClick={() => setActiveContentIndex(3)}
           >
-            React Vs JavaScript
+            {isJavaScriptTheme ? "JavaScript Overview" : "React Vs JavaScript"}
           </button>
         </menu>
         <div id="tab-content">

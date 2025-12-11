@@ -4,9 +4,48 @@
 
 body {
   font-family: sans-serif;
+  margin: 2rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* React Theme (default) */
+.react-theme {
+  --primary-color: #48d9f3;
+  --secondary-color: #82c2ce;
+  --bg-dark: #181c1f;
+  --bg-medium: #282f33;
+  --bg-content: #2d3942;
+  --text-color: #bdd1d4;
+  --text-light: #e0eff1;
+}
+
+.react-theme,
+body.react-theme {
+  background-color: var(--bg-dark);
+  color: var(--text-color);
+}
+
+/* JavaScript Theme */
+.javascript-theme {
+  --primary-color: #f7df1e;
+  --secondary-color: #f0db4f;
+  --bg-dark: #1e1e1e;
+  --bg-medium: #2d2d2d;
+  --bg-content: #3d3d3d;
+  --text-color: #d4d4d4;
+  --text-light: #ffffff;
+}
+
+.javascript-theme,
+body.javascript-theme {
+  background-color: var(--bg-dark);
+  color: var(--text-color);
+}
+
+body {
   background-color: #181c1f;
   color: #bdd1d4;
-  margin: 2rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 header {
@@ -14,6 +53,7 @@ header {
   display: flex;
   gap: 1.5rem;
   align-items: center;
+  justify-content: space-between;
 }
 
 header img {
@@ -23,12 +63,33 @@ header img {
 
 header h1 {
   margin: 0;
-  color: #48d9f3;
+  color: var(--primary-color);
+  transition: color 0.3s ease;
 }
 
 header p {
   margin: 0;
-  color: #82c2ce;
+  color: var(--secondary-color);
+  transition: color 0.3s ease;
+}
+
+.theme-toggle {
+  font: inherit;
+  font-size: 0.9rem;
+  background-color: var(--bg-medium);
+  border: 2px solid var(--primary-color);
+  color: var(--primary-color);
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  margin-left: auto;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background-color: var(--primary-color);
+  color: var(--bg-dark);
 }
 
 #tabs {
@@ -47,10 +108,10 @@ header p {
 #tabs button {
   font: inherit;
   font-size: 0.85rem;
-  background-color: #282f33;
+  background-color: var(--bg-medium);
   border: none;
-  border-bottom-color: #48d9f3;
-  color: #e0eff1;
+  border-bottom-color: var(--primary-color);
+  color: var(--text-light);
   border-radius: 4px 4px 0 0;
   padding: 0.75rem 1rem;
   cursor: pointer;
@@ -59,14 +120,15 @@ header p {
 
 #tabs button:hover,
 #tabs button.active {
-  background-color: #48d9f3;
-  color: #273133;
+  background-color: var(--primary-color);
+  color: var(--bg-dark);
 }
 
 #tab-content {
-  background-color: #2d3942;
+  background-color: var(--bg-content);
   border-radius: 0 4px 4px 4px;
   padding: 1rem;
+  transition: background-color 0.3s ease;
 }
 
 #tab-content li {
